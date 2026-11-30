@@ -348,8 +348,9 @@ cvss:
 
 `guessedPrerequisite` is **required**: what an attacker must already have for
 the exploit to work. Publishing and submitting are refused until a live score
-sets it, unless a replay already proved it. Choosing it is a step of scoring
-(the `cvss` skill), one value of this closed list:
+sets it, unless a replay already proved it. A value pushed under your own
+login is what the finding displays, over anything a replay found. Choosing it
+is a step of scoring (the `cvss` skill), one value of this closed list:
 
 | Value | Shown as | Meaning |
 | --- | --- | --- |
