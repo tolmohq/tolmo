@@ -147,6 +147,12 @@ tolmo query linear --file query.graphql
 # Sentry (REST)
 tolmo query sentry /api/0/organizations/acme/issues/
 
+# PostHog (REST; native logs via LogQL GET, product events via HogQL POST)
+tolmo query posthog '/api/projects/12345/logs/loki/api/v1/query_range?query={service_name="api"}%20|=%20"error"&start=2026-11-23T00:00:00Z&end=2026-11-24T00:00:00Z&limit=100'
+tolmo query posthog /api/projects/12345/query \
+  --method POST \
+  --body '{"query":{"kind":"HogQLQuery","query":"SELECT event, timestamp FROM events ORDER BY timestamp DESC LIMIT 100"}}'
+
 # Datadog (REST)
 tolmo query datadog /api/v1/monitors
 
@@ -298,9 +304,11 @@ tolmo findings attachments update TL-BAKIRO <attachment id> \
 - Push a document without an `id` to create a new draft.
 - **Submit, don't publish.** `submit` needs what publishing needs (a title,
   at least one exploit and a prerequisite, below), then Tolmo replays each exploit and publishes
-  the finding as you once one reproduces; a check that does not reproduce
-  leaves it a draft. Only when the person asks to skip the check, use
-  `submit --skip-check` (or `publish`), which publishes at once.
+  the finding, exploited, as you once one reproduces; a check that does not
+  reproduce leaves it a draft. Only when the person asks to skip the check,
+  use `publish`, which publishes at once and vouches for the finding in their
+  name: pass their own words on why as `--reason`, and `--state` when they
+  publish it as `defense_in_depth` or `not_exploitable` (default `exploited`).
 - **Ids come from the server only.** Never type, invent or copy an exploit id:
   a push naming an exploit that is not a live exploit of this finding is
   refused. Leave `id` out to create an exploit; use `retireExploits` to
@@ -822,6 +830,7 @@ Your org owns a public callback zone, `<org-label>.sink.its-me-tolmo.com`. Every
 DNS query and HTTP(S) request to any name under it is recorded — nothing to
 register. Use it to prove blind SSRF, blind XSS, XXE, OOB RCE/SQLi, Log4Shell/
 JNDI (LDAP on 389) and mail-based flows (SMTP on 25: mail to anyone@<name>.<zone>).
+The commands appear only when `TOLMO_PENTESTER` is set.
 
 ```bash
 tolmo oast info                                   # org zone + sink IPs
