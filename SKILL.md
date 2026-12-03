@@ -322,8 +322,10 @@ tolmo findings attachments update TL-BAKIRO <attachment id> \
 - Steps carry `title`, `summary`, `important` and markdown details. Put
   requests in ` ```http-exchange ` fences (request, `===`, response) and
   write secrets as `<UPPER_SNAKE>` placeholders.
-- A finding in the legacy markdown format is pulled as a v1 draft with
-  warnings; the first push converts it. Rewrite the derived steps (their
+- A finding in the legacy markdown format (what `findings create` makes) is
+  never published, by `submit`, `publish` or `update --visibility published`:
+  convert it first. It is pulled as a v1 draft with warnings; the first push
+  converts it. Rewrite the derived steps (their
   titles are cut from the old text) from the old Proof of Concept. The old
   Recommendation lands in `fix/short.md` (Immediate correction) and
   `fix/long.md` (Permanent correction), or wholly in `fix/short.md`: review
@@ -561,9 +563,12 @@ tolmo findings create \
 # missing-authentication, auth-bypass, auth, jwt, session, secret-exposure,
 # info-leak, open-redirect, csrf, ssti, rce, path-traversal, file-upload,
 # deserialization, race-condition, crypto, security-headers, cloud-misconfig,
-# subdomain-takeover, iam-privesc, supply-chain, dos, logging, misc. Common
-# aliases ("bola", "sql-injection") are stored as their slug; any other value
-# is rejected with 400 and the list. `tolmo findings create --help` prints it.
+# subdomain-takeover, iam-privesc, supply-chain, dos, logging, misc.
+# `supply-chain` is a CI/CD, build or release compromise path. A dependency
+# version inside an advisory's range is a scanner's result, not a finding to
+# file: file the impact you demonstrated through it instead. Common aliases
+# ("bola", "sql-injection") are stored as their slug; any other value is
+# rejected with 400 and the list. `tolmo findings create --help` prints it.
 tolmo findings create \
   --title "Any user can read another tenant's invoices" \
   --severity high \
@@ -580,7 +585,6 @@ tolmo findings create \
   --resource-name "arn:aws:iam::123456789012:role/ci-deploy" \
   --description-file ./finding.md \
   --source-name "Pentest Q3 2026" \
-  --visibility published \
   --status open
 
 # Record the internal modus operandi (how the finding was produced). Internal
@@ -599,7 +603,7 @@ tolmo findings create \
 
 # Update authoring fields (only specified flags are changed; status uses the
 # dedicated `findings status` command below)
-tolmo findings update <findingId> --severity critical --visibility published
+tolmo findings update <findingId> --severity critical
 tolmo findings update <findingId> --description-file ./updated.md
 tolmo findings update <findingId> --source-name "Pentest Q3 2026"
 tolmo findings update <findingId> --category idor   # --category '' clears it
@@ -713,7 +717,7 @@ so a failed request cannot truncate existing evidence.
 | `--modus-operandi` | text | — | Create/update. Internal Tolmo-side notes on how the finding was produced; never shown to the customer; requires super-admin/pentester (non-privileged token → 403). Mandatory when a pentester creates (omitting it → 400); super-admins exempt. Mutually exclusive with `--modus-operandi-file` |
 | `--modus-operandi-file` | file path or `-` for stdin | — | Create/update; mutually exclusive with `--modus-operandi` |
 | `--include` | `drafts` | — | List-only; returns draft findings alongside published findings |
-| `--visibility` | `draft` `published` | `draft` | Create/update-only; controls the finding publication state |
+| `--visibility` | `draft` `published` | `draft` | Create/update-only; controls the finding publication state. `create` always makes a Tolmo finding a draft: submit or publish it afterwards. A legacy (markdown) finding, which `create` makes, is never published: convert it to v1 first |
 | `--status` | `open` `in_review` `closed` `acknowledged` `false_positive` | `open` | Create and `findings status` only; generic `findings update` does not accept lifecycle changes |
 
 ### Upload third-party findings
