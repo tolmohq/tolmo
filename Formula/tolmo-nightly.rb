@@ -5,21 +5,21 @@
 class TolmoNightly < Formula
   desc "Nightly CLI for the Tolmo platform"
   homepage "https://github.com/tolmohq/tolmo"
-  version "0.58.6-nightly.20261206050417.56682e75"
+  version "0.58.6-nightly.20261207050548.17a2fe16"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261206050417.56682e75/tolmo-nightly_0.58.6-nightly.20261206050417.56682e75_darwin_amd64.tar.gz"
-      sha256 "55c540f9e8275d185716e54d353e6eb1fc73be0e84f796c12ccda6ab2414c48c"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261207050548.17a2fe16/tolmo-nightly_0.58.6-nightly.20261207050548.17a2fe16_darwin_amd64.tar.gz"
+      sha256 "c3ca86436f895b1809369e1a434a0b5641bc38b620f673470d288eb66d454e4e"
 
       define_method(:install) do
         bin.install "tolmo"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261206050417.56682e75/tolmo-nightly_0.58.6-nightly.20261206050417.56682e75_darwin_arm64.tar.gz"
-      sha256 "e3b7fe498dd42a44e6c15eae87520b2ff69a84df21d356b586107e4bc5164371"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261207050548.17a2fe16/tolmo-nightly_0.58.6-nightly.20261207050548.17a2fe16_darwin_arm64.tar.gz"
+      sha256 "5b333f7bf30ea9feae62bd22144f2fc138bd6ae926dd76ac5310316de5d5395b"
 
       define_method(:install) do
         bin.install "tolmo"
@@ -29,15 +29,15 @@ class TolmoNightly < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261206050417.56682e75/tolmo-nightly_0.58.6-nightly.20261206050417.56682e75_linux_amd64.tar.gz"
-      sha256 "53fcb910a23dcb5e1c5f9e327fb9a258d1b7327900d70b7baede3181fb9fb8e4"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261207050548.17a2fe16/tolmo-nightly_0.58.6-nightly.20261207050548.17a2fe16_linux_amd64.tar.gz"
+      sha256 "f2d59fa6dbaeb647fb5d8b27a0466fae7ac52d601575131770b7f8b265723ad6"
       define_method(:install) do
         bin.install "tolmo"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261206050417.56682e75/tolmo-nightly_0.58.6-nightly.20261206050417.56682e75_linux_arm64.tar.gz"
-      sha256 "1dc0a79c5de117f0d134d2af2c2e10139a2521e16b88942db135642603d1d621"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.58.6-nightly.20261207050548.17a2fe16/tolmo-nightly_0.58.6-nightly.20261207050548.17a2fe16_linux_arm64.tar.gz"
+      sha256 "8ecbb649fcc5d9531e02deaea8278267d330b11da86ed7bd2abd48bded41fa1f"
       define_method(:install) do
         bin.install "tolmo"
       end
@@ -48,12 +48,12 @@ class TolmoNightly < Formula
     <<~EOS
       Tolmo does not install agent skills automatically.
 
-      To install or update the embedded Tolmo skill with explicit consent, run:
+      To install or update the embedded Tolmo skills with explicit consent, run:
         tolmo skill install
 
-      Tolmo will install the skill into:
-        ~/.claude/skills/tolmo
-        ~/.agents/skills/tolmo
+      Tolmo will install its skills (tolmo, tolmo-finding-format, pq-posture) into:
+        ~/.claude/skills/<name>
+        ~/.agents/skills/<name>
     EOS
   end
 
