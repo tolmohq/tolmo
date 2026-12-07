@@ -19,7 +19,8 @@ instead (e.g. for `brew upgrade`), run `brew trust tolmohq/tolmo`.
 The Homebrew formula installs the CLI only. It does not modify Claude Code or
 other coding-agent directories during `brew install`.
 
-Install the Tolmo skill explicitly when you want it:
+Install the Tolmo skills (`tolmo`, `tolmo-finding-format`, `pq-posture`)
+explicitly when you want them:
 
 ```bash
 tolmo skill install

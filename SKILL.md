@@ -786,6 +786,25 @@ tolmo domains list --source cert_spotter --limit 100 --json
 tolmo domains list --page 2 --limit 50
 ```
 
+### Vulnerabilities (CVEs)
+
+Known vulnerabilities in the packages of the org's repositories. Any id of an
+advisory (CVE, GHSA, distro id) resolves to one canonical id. Lists are
+ordered most severe first (then CVSS score), then KEV, then EPSS. With
+`--json`, `internetFacing` is an approximation from the graph: `true` when an
+app built from an affected repository is internet-facing, which does NOT mean
+the vulnerable package is reachable; `false` and `null` (unknown) say nothing.
+
+```bash
+tolmo vulns list                                   # one row per vulnerability
+tolmo vulns list --severity critical,high --kev    # --kev=false: only non-KEV
+tolmo vulns list --min-epss 0.5 --deployed yes,unknown
+tolmo vulns list --ecosystem npm -q lodash         # OSV spelling: npm, PyPI, Go, Maven
+tolmo vulns get CVE-2021-44228                     # detail + affected resources, versions, fix
+tolmo vulns get GHSA-jfh8-c2jp-5v3q --json
+tolmo vulns resource github:repo/acme/storefront   # same as: list --resource <key>
+```
+
 ### Red Agent test accounts
 
 The accounts the Red Agent signs in with, same as the Red page. Secrets go in
@@ -870,13 +889,15 @@ tolmo org egress-ips --json      # Attribute Tolmo integration and pentest sourc
 
 `tolmo skill install` installs the Tolmo CLI skill — this file, covering the
 CLI surface (queries, repos, findings, threat-model, integrations) — into the
-user-level Claude / agent skill directories.
+user-level Claude / agent skill directories, together with two companion
+skills: `tolmo-finding-format` (how to write a finding body) and `pq-posture`
+(a read-only post-quantum cryptography review of your org).
 
-The CLI skill is written to `~/.claude/skills/tolmo/SKILL.md` and
-`~/.agents/skills/tolmo/SKILL.md`.
+Each skill is written to `~/.claude/skills/<name>/` and
+`~/.agents/skills/<name>/`.
 
 ```bash
-tolmo skill install              # Install or update the CLI skill
+tolmo skill install              # Install or update the skills
 tolmo skill status               # Check installation state
 ```
 
