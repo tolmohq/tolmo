@@ -172,7 +172,8 @@ tolmo findings upload ./security-scan-unified-report.md \
 
 Your org's out-of-band callback sink: every DNS query and HTTP(S) request to
 any name under `<org-label>.sink.its-me-tolmo.com` is recorded, with no setup.
-Like `tolmo pentester`, it appears only when `TOLMO_PENTESTER` is set.
+Any member of the org can run it; it is listed in help only when
+`TOLMO_PENTESTER` is set.
 
 ```bash
 tolmo oast url pb-ssrf-1                           # callback URLs for a name

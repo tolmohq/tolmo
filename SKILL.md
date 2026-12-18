@@ -153,6 +153,17 @@ tolmo query posthog /api/projects/12345/query \
   --method POST \
   --body '{"query":{"kind":"HogQLQuery","query":"SELECT event, timestamp FROM events ORDER BY timestamp DESC LIMIT 100"}}'
 
+# Google Workspace (REST; bounded Admin Reports activity reads)
+tolmo query google-workspace '/admin/reports/v1/activity/users/all/applications/login?startTime=2026-11-17T00:00:00Z&endTime=2026-11-18T00:00:00Z&maxResults=100'
+
+# Pipedream (REST; bounded Connect current-state reads)
+tolmo query pipedream '/v1/connect/projects/proj_abc123'
+tolmo query pipedream '/v1/connect/proj_abc123/users?limit=100'
+
+# Neon (REST; bounded database current-state reads)
+tolmo query neon '/projects?limit=100'
+tolmo query neon '/projects/proj-demo/branches/br-main/roles'
+
 # Datadog (REST)
 tolmo query datadog /api/v1/monitors
 
@@ -647,7 +658,8 @@ tolmo findings attachments delete <findingId> <attachmentId> --yes
 
 # Working papers: internal material behind a finding (Burp projects, HARs,
 # terminal logs, notes), never shown to the customer. Pentesters and Tolmo
-# admins only; the commands appear when TOLMO_PENTESTER is set. Files up to
+# admins only (the backend refuses anyone else); listed in --help only when
+# TOLMO_PENTESTER is set. Files up to
 # 50 GB. ALWAYS pass --note: what the file is and why it was kept.
 tolmo findings working-papers upload <findingId> ./session.burp \
   --note "Burp project for the invite IDOR, admin and member sessions"
@@ -658,7 +670,7 @@ tolmo findings working-papers download <findingId> <workingPaperId>
 # that and is the only way without a terminal.
 tolmo findings working-papers delete <findingId> <workingPaperId>
 
-# Pentester review (same TOLMO_PENTESTER gate, pentesters and Tolmo admins
+# Pentester review (hidden from --help the same way, pentesters and Tolmo admins
 # only, never shown to the customer): an internal comment thread and the
 # duplicate link, as in the app's "Pentester review" card.
 tolmo findings comments list <findingId>
@@ -824,15 +836,19 @@ tolmo red-agent accounts delete <id>
 ### Email (pentester mailbox)
 
 For pentesters, the platform provisions per-engagement email aliases
-(`<name>@its-me-tolmo.com`) and forwards inbound mail to your real address.
-These commands let you view those aliases and read the forwarded mail without
-leaving the terminal. Everything is scoped to your own account. The command is
+(`<name>@its-me-tolmo.com`) and stores the mail they receive. It is forwarded
+to your real address only for the engagements where you turn forwarding on.
+These commands let you view those aliases and read the mail without leaving
+the terminal. Everything is scoped to your own account. The command is
 hidden from `--help` unless you signed in as a pentester or super-admin, but it
 always operates on your own mail.
 
 ```bash
-tolmo email aliases              # List your alias addresses
+tolmo email aliases              # List your alias addresses and where each forwards
 tolmo email aliases --json
+
+tolmo email forwarding on        # Forward the selected org's mail to your email
+tolmo email forwarding off       # Stop forwarding it
 
 tolmo email list                 # List inbound emails (newest first)
 tolmo email list --alias <id>    # Only mail for one alias
@@ -853,7 +869,8 @@ Your org owns a public callback zone, `<org-label>.sink.its-me-tolmo.com`. Every
 DNS query and HTTP(S) request to any name under it is recorded — nothing to
 register. Use it to prove blind SSRF, blind XSS, XXE, OOB RCE/SQLi, Log4Shell/
 JNDI (LDAP on 389) and mail-based flows (SMTP on 25: mail to anyone@<name>.<zone>).
-The commands appear only when `TOLMO_PENTESTER` is set.
+The commands work for any org member; they are listed in `--help` only when
+`TOLMO_PENTESTER` is set.
 
 ```bash
 tolmo oast info                                   # org zone + sink IPs
