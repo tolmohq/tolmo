@@ -5,21 +5,21 @@
 class TolmoNightly < Formula
   desc "Nightly CLI for the Tolmo platform"
   homepage "https://github.com/tolmohq/tolmo"
-  version "0.59.0-nightly.20261225050447.ee85c087"
+  version "0.59.0-nightly.20261226050426.b3825e64"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261225050447.ee85c087/tolmo-nightly_0.59.0-nightly.20261225050447.ee85c087_darwin_amd64.tar.gz"
-      sha256 "c5bf9db472a325dec9da271a644cdc78573270cc8e4a5591d2d21a9b02076bd0"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261226050426.b3825e64/tolmo-nightly_0.59.0-nightly.20261226050426.b3825e64_darwin_amd64.tar.gz"
+      sha256 "504d807d28158e67e84ad3b000707c2df30872c0a8c92414a87a7c0731c73826"
 
       define_method(:install) do
         bin.install "tolmo"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261225050447.ee85c087/tolmo-nightly_0.59.0-nightly.20261225050447.ee85c087_darwin_arm64.tar.gz"
-      sha256 "bdeedbf5d47bf5498683c84e33d8e8d47227abe7d2b368587aeeaece6c994307"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261226050426.b3825e64/tolmo-nightly_0.59.0-nightly.20261226050426.b3825e64_darwin_arm64.tar.gz"
+      sha256 "57fa5537d204a024bfc0f4eef9a7d8cc41fb293b5a133d2f0ecc8ad0bb64415f"
 
       define_method(:install) do
         bin.install "tolmo"
@@ -29,15 +29,15 @@ class TolmoNightly < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261225050447.ee85c087/tolmo-nightly_0.59.0-nightly.20261225050447.ee85c087_linux_amd64.tar.gz"
-      sha256 "5549f38a667ef664e2ef04c9c4b297d92eca87ef237e1d60f8d7a6f1d06761b0"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261226050426.b3825e64/tolmo-nightly_0.59.0-nightly.20261226050426.b3825e64_linux_amd64.tar.gz"
+      sha256 "2de79ec8212cbe0abc687eeda182eeb5f51d54b949667fef0f97b4c60195105e"
       define_method(:install) do
         bin.install "tolmo"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261225050447.ee85c087/tolmo-nightly_0.59.0-nightly.20261225050447.ee85c087_linux_arm64.tar.gz"
-      sha256 "96f0e88b2bd9697db812b3b1a2d87b39dd66b680babaeeac8127f3f1d8aba64f"
+      url "https://github.com/tolmohq/tolmo/releases/download/v0.59.0-nightly.20261226050426.b3825e64/tolmo-nightly_0.59.0-nightly.20261226050426.b3825e64_linux_arm64.tar.gz"
+      sha256 "3f84c4bfc8e76a3fc5f237aecd1edcebd7c240b833043e43b5cacb2c0662f385"
       define_method(:install) do
         bin.install "tolmo"
       end
